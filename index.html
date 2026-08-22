@@ -274,6 +274,56 @@
   }
   .service-btn:hover{background:var(--peony);}
 
+  /* ===== BANNER ===== */
+  .banner{
+    display:flex;
+    min-height:360px;
+  }
+  .banner-img{
+    flex:1 1 50%;
+    background-size:cover;
+    background-position:center;
+  }
+  .banner-text{
+    flex:1 1 50%;
+    background:var(--espresso);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:48px;
+  }
+  .banner-text .eyebrow{margin-bottom:14px;}
+  .banner-text h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(28px,4vw,42px);
+    color:var(--white);
+    line-height:1.15;
+    margin-bottom:26px;
+  }
+  .banner-text h2 em{
+    font-style:italic;
+    color:var(--peony);
+  }
+  .banner-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 34px;
+    border-radius:999px;
+    background:transparent;
+    border:1px solid var(--peony);
+    color:var(--peony);
+    font-size:12px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    font-weight:600;
+    width:fit-content;
+    transition:all .3s ease;
+  }
+  .banner-btn:hover{background:var(--peony);color:var(--espresso);}
+  .banner-btn svg{width:16px;height:16px;}
+
   /* ===== CONTACTS ===== */
   .contacts{
     background:var(--cream);
@@ -336,6 +386,9 @@
     .service-card{flex-direction:column;text-align:center;}
     .service-info{width:100%;}
     .service-card img{width:100%;height:180px;}
+    .banner{flex-direction:column;}
+    .banner-img{min-height:220px;}
+    .banner-text{padding:36px 26px;align-items:flex-start;}
     .contact-list{max-width:100%;}
   }
 </style>
@@ -449,6 +502,19 @@
           <a href="#contacts" class="service-btn">Записаться</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== BANNER ===== -->
+  <section class="banner">
+    <div class="banner-img" style="background-image:url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700&h=700&fit=crop');"></div>
+    <div class="banner-text">
+      <span class="eyebrow">Индивидуально • Для тебя</span>
+      <h2>Создам <em>твой</em> уникальный образ</h2>
+      <a href="#contacts" class="banner-btn">
+        Записаться
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+      </a>
     </div>
   </section>
 
