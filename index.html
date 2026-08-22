@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дильназ Нургалиева — Визажист</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#3E2723;
+    --espresso-dark:#2E1C19;
+    --peony:#F4C9D6;
+    --peony-soft:#F9DEE6;
+    --white:#FFFFFF;
+    --cream:#FBF9F5;
+    --ink:#2A1A17;
+    --serif:'Playfair Display','Cormorant Garamond',serif;
+    --serif-italic:'Cormorant Garamond',serif;
+    --sans:'Montserrat',sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .container{max-width:1080px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:var(--sans);
+    font-size:12px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--peony);
+    font-weight:500;
+  }
+
+  /* ===== TOP MENU ===== */
+  .topmenu{
+    background:var(--espresso);
+    padding:16px 0;
+    border-bottom:1px solid rgba(244,201,214,0.18);
+  }
+  .topmenu .container{
+    display:flex;
+    justify-content:center;
+    gap:38px;
+  }
+  .topmenu a{
+    font-size:12px;
+    letter-spacing:0.2em;
+    color:var(--peony-soft);
+    text-transform:uppercase;
+    font-weight:500;
+    position:relative;
+    transition:color .25s ease;
+  }
+  .topmenu a:hover{color:var(--white);}
+  .topmenu a::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-6px;
+    height:1px;
+    background:var(--peony);
+    transform:scaleX(0);
+    transition:transform .25s ease;
+  }
+  .topmenu a:hover::after{transform:scaleX(1);}
+
+  /* ===== HEADER / HERO ===== */
+  .hero{
+    background:var(--espresso);
+    padding:56px 0 0;
+    text-align:center;
+    position:relative;
+  }
+  .hero .subtitle{
+    font-family:var(--serif-italic);
+    font-style:italic;
+    font-weight:500;
+    font-size:20px;
+    color:var(--peony);
+    letter-spacing:0.04em;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:600;
+    color:var(--white);
+    font-size:clamp(38px,6vw,64px);
+    letter-spacing:0.06em;
+    margin-top:10px;
+    line-height:1.05;
+  }
+  .hero-portrait{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:38px auto 0;
+    max-width:420px;
+  }
+  .hero-portrait img.portrait{
+    width:280px;
+    height:360px;
+    object-fit:cover;
+    border-radius:140px 140px 12px 12px;
+    border:1px solid rgba(244,201,214,0.35);
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+  }
+  .flower-deco{
+    position:absolute;
+    width:74px;
+    height:74px;
+    opacity:0.9;
+  }
+  .flower-deco.left{left:-6px; top:20px; transform:rotate(-12deg);}
+  .flower-deco.right{right:-6px; bottom:30px; transform:rotate(15deg) scaleX(-1);}
+
+  .cta-btn{
+    display:inline-block;
+    margin-top:34px;
+    padding:16px 42px;
+    border:1px solid rgba(255,255,255,0.7);
+    border-radius:999px;
+    background:var(--espresso);
+    color:var(--white);
+    font-size:12px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    font-weight:600;
+    transition:all .3s ease;
+  }
+  .cta-btn:hover{
+    background:var(--peony);
+    color:var(--espresso);
+    border-color:var(--peony);
+  }
+
+  .lace-divider{
+    margin-top:46px;
+    width:100%;
+    height:34px;
+    display:block;
+  }
+
+  /* ===== ABOUT ===== */
+  .about{
+    background:var(--cream);
+    padding:64px 0 56px;
+    text-align:center;
+  }
+  .about h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(30px,4.5vw,44px);
+    color:var(--espresso);
+    letter-spacing:0.05em;
+    margin-bottom:40px;
+  }
+  .about-list{
+    max-width:620px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+    text-align:left;
+  }
+  .about-item{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+  .about-icon{
+    flex:0 0 auto;
+    width:26px;
+    height:26px;
+    color:#B23A48;
+  }
+  .about-item p{
+    font-size:15px;
+    line-height:1.65;
+    color:#4A3733;
+    font-weight:400;
+  }
+  .down-arrow{
+    margin:46px auto 0;
+    width:20px;
+    height:40px;
+    stroke:var(--espresso);
+  }
+
+  /* ===== SERVICES ===== */
+  .services{
+    background:
+      linear-gradient(rgba(62,39,35,0.94), rgba(62,39,35,0.94)),
+      url('https://www.transparenttextures.com/patterns/handmade-paper.png');
+    background-size:auto, 300px;
+    padding:70px 0 76px;
+    text-align:center;
+  }
+  .services h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(30px,4.5vw,44px);
+    color:var(--white);
+    letter-spacing:0.05em;
+    display:inline-flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:48px;
+  }
+  .services h2 svg{width:34px;height:34px;color:var(--peony);}
+
+  .service-card{
+    display:flex;
+    align-items:center;
+    gap:28px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(244,201,214,0.18);
+    border-radius:18px;
+    padding:18px;
+    text-align:left;
+    margin-bottom:22px;
+  }
+  .service-card img{
+    width:130px;
+    height:130px;
+    object-fit:cover;
+    border-radius:12px;
+    flex:0 0 auto;
+  }
+  .service-info{flex:1;}
+  .service-info h3{
+    font-family:var(--sans);
+    font-size:14px;
+    letter-spacing:0.14em;
+    color:var(--peony);
+    text-transform:uppercase;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .service-price{
+    font-family:var(--serif);
+    font-size:26px;
+    color:var(--white);
+    margin-bottom:10px;
+  }
+  .service-info blockquote{
+    font-family:var(--serif-italic);
+    font-style:italic;
+    font-size:13.5px;
+    color:rgba(255,255,255,0.72);
+    line-height:1.5;
+    margin-bottom:16px;
+  }
+  .service-btn{
+    display:inline-block;
+    padding:10px 26px;
+    border-radius:999px;
+    background:var(--white);
+    color:var(--espresso);
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-weight:700;
+    transition:all .25s ease;
+  }
+  .service-btn:hover{background:var(--peony);}
+
+  /* ===== BANNER ===== */
+  .banner{
+    display:flex;
+    min-height:360px;
+  }
+  .banner-img{
+    flex:1 1 50%;
+    background-size:cover;
+    background-position:center;
+  }
+  .banner-text{
+    flex:1 1 50%;
+    background:var(--espresso);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:48px;
+  }
+  .banner-text .eyebrow{margin-bottom:14px;}
+  .banner-text h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(28px,4vw,42px);
+    color:var(--white);
+    line-height:1.15;
+    margin-bottom:26px;
+  }
+  .banner-text h2 em{
+    font-style:italic;
+    color:var(--peony);
+  }
+  .banner-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 34px;
+    border-radius:999px;
+    background:transparent;
+    border:1px solid var(--peony);
+    color:var(--peony);
+    font-size:12px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    font-weight:600;
+    width:fit-content;
+    transition:all .3s ease;
+  }
+  .banner-btn:hover{background:var(--peony);color:var(--espresso);}
+  .banner-btn svg{width:16px;height:16px;}
+
+  /* ===== CONTACTS ===== */
+  .contacts{
+    background:var(--cream);
+    padding:70px 0 80px;
+    text-align:center;
+  }
+  .contacts h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(30px,4.5vw,44px);
+    color:var(--espresso);
+    letter-spacing:0.05em;
+    margin-bottom:40px;
+  }
+  .contact-list{
+    max-width:420px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .contact-link{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 26px;
+    border-radius:999px;
+    border:1px solid var(--espresso);
+    background:var(--white);
+    font-size:13px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--espresso);
+    transition:all .25s ease;
+  }
+  .contact-link:hover{
+    background:var(--espresso);
+    color:var(--white);
+  }
+  .contact-link svg{width:16px;height:16px;flex:0 0 auto;}
+
+  footer{
+    background:var(--espresso);
+    color:rgba(244,201,214,0.5);
+    text-align:center;
+    font-size:11px;
+    letter-spacing:0.15em;
+    padding:22px 0;
+    text-transform:uppercase;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:720px){
+    .topmenu .container{gap:20px;}
+    .topmenu a{font-size:10.5px;letter-spacing:0.14em;}
+    .hero{padding:44px 0 0;}
+    .hero-portrait img.portrait{width:220px;height:290px;border-radius:110px 110px 10px 10px;}
+    .flower-deco{width:52px;height:52px;}
+    .service-card{flex-direction:column;text-align:center;}
+    .service-info{width:100%;}
+    .service-card img{width:100%;height:180px;}
+    .banner{flex-direction:column;}
+    .banner-img{min-height:220px;}
+    .banner-text{padding:36px 26px;align-items:flex-start;}
+    .contact-list{max-width:100%;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== TOP MENU ===== -->
+  <nav class="topmenu">
+    <div class="container">
+      <a href="#menu">Меню</a>
+      <a href="#services">Услуги</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO / HEADER ===== -->
+  <header class="hero">
+    <div class="container">
+      <p class="subtitle">макияж как искусство</p>
+      <h1>DILNAZ<br>NURGALIEVA</h1>
+
+      <div class="hero-portrait">
+        <svg class="flower-deco left" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#FFFFFF" opacity="0.9">
+            <ellipse cx="50" cy="26" rx="14" ry="22"/>
+            <ellipse cx="50" cy="74" rx="14" ry="22"/>
+            <ellipse cx="26" cy="50" rx="22" ry="14"/>
+            <ellipse cx="74" cy="50" rx="22" ry="14"/>
+            <circle cx="50" cy="50" r="10" fill="#F4C9D6"/>
+          </g>
+        </svg>
+        <img class="portrait" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=500&h=650&fit=crop" alt="Дильназ Нургалиева">
+        <svg class="flower-deco right" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#FFFFFF" opacity="0.9">
+            <ellipse cx="50" cy="26" rx="14" ry="22"/>
+            <ellipse cx="50" cy="74" rx="14" ry="22"/>
+            <ellipse cx="26" cy="50" rx="22" ry="14"/>
+            <ellipse cx="74" cy="50" rx="22" ry="14"/>
+            <circle cx="50" cy="50" r="10" fill="#F4C9D6"/>
+          </g>
+        </svg>
+      </div>
+
+      <a href="#contacts" class="cta-btn">Записаться онлайн</a>
+
+      <svg class="lace-divider" viewBox="0 0 1080 34" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 10 Q 27 30 54 10 T 108 10 T 162 10 T 216 10 T 270 10 T 324 10 T 378 10 T 432 10 T 486 10 T 540 10 T 594 10 T 648 10 T 702 10 T 756 10 T 810 10 T 864 10 T 918 10 T 972 10 T 1026 10 T 1080 10 V34 H0 Z" fill="#FBF9F5"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="menu">
+    <div class="container">
+      <h2>Обо мне</h2>
+      <ul class="about-list">
+        <li class="about-item">
+          <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.6-9.5-9.1C.8 8.3 2.3 4.8 5.8 4.1 8 3.7 10 4.8 12 7c2-2.2 4-3.3 6.2-2.9 3.5.7 5 4.2 3.3 7.8C19 16.4 12 21 12 21z"/></svg>
+          <p>Люблю чистую кожу, выразительные глаза и эффект дорогого, продуманного образа.</p>
+        </li>
+        <li class="about-item">
+          <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <p>Подбираю макияж под внешность, настроение и повод — без шаблонов.</p>
+        </li>
+        <li class="about-item">
+          <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.2 5.6L20 10l-4.4 3.8L17 20l-5-3.4L7 20l1.4-6.2L4 10l5.8-1.4L12 3z"/></svg>
+          <p>Моя цель — чтобы ты посмотрела на себя в зеркало и сказала: «Вот это я». ✨</p>
+        </li>
+      </ul>
+      <svg class="down-arrow" viewBox="0 0 20 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="10" y1="0" x2="10" y2="30" stroke-width="1.2"/>
+        <path d="M2 24l8 10 8-10" stroke-width="1.2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 15l-4 4M14 4l6 6-9 9-6-2 2-6 7-7z"/></svg>
+        Услуги
+      </h2>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=300&h=300&fit=crop" alt="Дневной макияж">
+        <div class="service-info">
+          <h3>Дневной макияж</h3>
+          <div class="service-price">700 ₽</div>
+          <blockquote>«Естественный образ, который подчёркивает твою красоту»</blockquote>
+          <a href="#contacts" class="service-btn">Записаться</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=300&h=300&fit=crop" alt="Вечерний макияж">
+        <div class="service-info">
+          <h3>Вечерний макияж</h3>
+          <div class="service-price">1 000 ₽</div>
+          <blockquote>«Запоминающийся образ для особых мероприятий»</blockquote>
+          <a href="#contacts" class="service-btn">Записаться</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=300&h=300&fit=crop" alt="Укладка">
+        <div class="service-info">
+          <h3>Укладка</h3>
+          <div class="service-price">500 ₽</div>
+          <blockquote>«Идеальные волосы, которые завершают твой образ»</blockquote>
+          <a href="#contacts" class="service-btn">Записаться</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BANNER ===== -->
+  <section class="banner">
+    <div class="banner-img" style="background-image:url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700&h=700&fit=crop');"></div>
+    <div class="banner-text">
+      <span class="eyebrow">Индивидуально • Для тебя</span>
+      <h2>Создам <em>твой</em> уникальный образ</h2>
+      <a href="#contacts" class="banner-btn">
+        Записаться
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTS ===== -->
+  <section class="contacts" id="contacts">
+    <div class="container">
+      <h2>Контакты</h2>
+      <div class="contact-list">
+        <a href="https://t.me/" class="contact-link">
+          Telegram
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="https://instagram.com/" class="contact-link">
+          Instagram
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="https://vk.com/" class="contact-link">
+          VK
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="#" class="contact-link">
+          MAX
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© Dilnaz Nurgalieva Makeup</footer>
+
+</body>
+</html>
